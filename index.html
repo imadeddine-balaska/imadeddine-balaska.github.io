@@ -1,51 +1,416 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Imad Eddine Balaska — HSE and Industrial Safety Graduate">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Imad Eddine Balaska - HSE and Industrial Safety Graduate">
 <title>Imad Eddine Balaska | HSE Portfolio</title>
+
 <style>
-:root{--bg:#07110f;--panel:#0d1b18;--line:#1c3932;--text:#e8f4ef;--muted:#9ab2a9;--green:#55e0ad;--cyan:#64d7d0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#12352b 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1080px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;background:#07110fe8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-weight:800;letter-spacing:.04em}.logo span{color:var(--green)}nav ul{display:flex;gap:22px;list-style:none;padding:0;margin:0;color:var(--muted);font-size:14px}nav a:hover{color:var(--green)}
-.status{color:var(--green);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.hero{padding:85px 0 65px;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}.eyebrow{color:var(--green);font-size:13px;letter-spacing:.15em;text-transform:uppercase}
-h1{font-size:clamp(42px,7vw,72px);line-height:1.04;margin:15px 0}h1 span{color:var(--green)}.lead{color:var(--muted);max-width:680px;font-size:18px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:11px 17px;border:1px solid var(--green);border-radius:8px;color:var(--green);font-weight:650}.btn.primary{background:var(--green);color:#062017}
-.identity,.card,.terminal{background:linear-gradient(145deg,#10241f,#0a1714);border:1px solid var(--line);border-radius:16px;padding:24px}.monogram{width:100px;height:100px;border-radius:24px;display:grid;place-items:center;background:#123d30;color:var(--green);font-size:40px;font-weight:850;margin-bottom:20px}.identity h2{margin:0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{border:1px solid var(--line);border-radius:10px;padding:13px}.stat b{display:block;color:var(--green);font-size:23px}
-section{padding:48px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}h2{font-size:30px;margin:0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card h3{margin:0 0 7px}.tag{display:inline-block;border:1px solid #285348;border-radius:30px;padding:3px 9px;color:var(--green);font-size:12px;margin:3px}
-ul.clean{padding-left:20px;color:var(--muted)}li{margin:6px 0}.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.terminal{font-family:ui-monospace,monospace;color:#b7d9cc}.terminal strong{color:var(--green)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.filter button{background:none;border:1px solid var(--line);color:var(--muted);padding:7px 12px;border-radius:20px}.filter button.active{border-color:var(--green);color:var(--green)}
-@media(max-width:760px){nav ul{gap:10px;font-size:12px}.hero{grid-template-columns:1fr;padding-top:55px}.grid,.skillgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:480px){nav{height:auto;padding:14px 0;align-items:flex-start;flex-direction:column}nav ul{flex-wrap:wrap}.stats{grid-template-columns:1fr 1fr}}
-</style></head>
+:root {
+  --bg: #07111f;
+  --panel: #0d1b2b;
+  --line: #1c344d;
+  --text: #eef4ff;
+  --muted: #a9bacb;
+  --blue: #55a0ed;
+  --cyan: #64d7d0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 80% 0%, #123252 0%, var(--bg) 40%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: white; }
+.wrap { width: min(1080px, 90%); margin: auto; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(7,17,31,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+nav {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo { font-weight: bold; color: white; letter-spacing: 1px; }
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+nav a { color: var(--muted); font-size: 14px; }
+nav a:hover { color: var(--cyan); }
+.hero { padding: 90px 0 75px; }
+.eyebrow {
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.15; margin: 12px 0; }
+h1 span { color: var(--blue); }
+.hero p { max-width: 720px; color: var(--muted); font-size: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--blue);
+  color: white;
+  font-weight: bold;
+}
+.btn.primary { background: var(--blue); color: #061321; }
+section { padding: 48px 0; border-top: 1px solid var(--line); }
+.section-head { margin-bottom: 24px; }
+h2 { font-size: 27px; margin: 0 0 8px; }
+h3 { color: var(--cyan); margin: 0 0 8px; }
+p { color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.card {
+  background: rgba(13,27,43,.88);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+}
+.card p:last-child { margin-bottom: 0; }
+.tag {
+  display: inline-block;
+  background: #142c45;
+  color: #bfe8ff;
+  border: 1px solid #244766;
+  border-radius: 20px;
+  padding: 5px 11px;
+  margin: 4px 4px 4px 0;
+  font-size: 13px;
+}
+ul.details { padding-left: 20px; color: var(--muted); }
+ul.details li { margin: 8px 0; }
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media(max-width:700px) {
+  nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+  nav ul { gap: 10px 15px; }
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 65px 0 50px; }
+}
+</style>
+</head>
+
 <body>
-<header><div class="wrap"><nav><a class="logo" href="#">IMAD<span>.</span>PORTFOLIO</a><ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul><span class="status">● Available for opportunities</span></nav></div></header>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#home">IMAD BALASKA | PORTFOLIO</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
-<section class="hero">
-<div><div class="eyebrow">HSE · Industrial Safety · Occupational Health</div><h1>IMAD EDDINE<br><span>BALASKA</span></h1><p class="lead">Industrial Hygiene and Safety graduate with a Master's degree and field internship exposure at Sonatrach facilities in Skikda. Interested in improving workplace safety and preventing industrial risks.</p><div class="actions"><a class="btn primary" href="#contact">Contact me</a><a class="btn" href="#experience">Explore my work</a></div><div class="stats"><div class="stat"><b>2</b><small class="muted">Field internships</small></div><div class="stat"><b>2025</b><small class="muted">Master's degree</small></div><div class="stat"><b>HSE</b><small class="muted">Main focus</small></div></div></div>
-<aside class="identity"><div class="monogram">IB</div><h2>HSE Graduate</h2><p class="muted">Tamalous, Skikda, Algeria</p><p>Focused on risk assessment, process safety and occupational health and safety in industrial environments.</p><span class="tag">HAZOP</span><span class="tag">Risk Assessment</span><span class="tag">Industrial Safety</span></aside>
+<section class="hero" id="home">
+  <div class="eyebrow">HSE and Industrial Safety Graduate</div>
+  <h1>IMAD EDDINE <span>BALASKA</span></h1>
+  <h3>Occupational Health and Safety | Industrial Risk Prevention</h3>
+  <p>
+    Master 2 graduate in Industrial Hygiene and Safety, with academic knowledge
+    and internship experience in industrial risk assessment, HAZOP methodology,
+    process safety, prevention plans and petroleum storage operations.
+    Interested in contributing to safer industrial workplaces and developing
+    professional experience in HSE.
+  </p>
+  <p>Tamalous, Skikda, Algeria</p>
+  <div class="actions">
+    <a class="btn primary" href="assets/Imad_Eddine_Balaska_Expanded_CV.pdf" download>Download CV (PDF)</a>
+    <a class="btn" href="#contact">Contact Me</a>
+  </div>
 </section>
-<section id="about"><div class="section-head"><h2>About me</h2><p>Professional profile</p></div><div class="card"><p class="muted">I hold a Master's degree in Industrial Hygiene and Safety from the University of 20 August 1955, Skikda. My academic and field experience includes process-risk analysis using HAZOP on the F103 reboiler furnace in the RAK2 unit, as well as occupational risk assessment in a cement plant. I am seeking an opportunity as an HSE Officer, HSE Assistant, Industrial Safety Officer or HSE Technician.</p></div></section>
-<section id="experience"><div class="section-head"><h2>Experience</h2><p>Industrial field exposure</p></div><div class="grid">
-<article class="card"><span class="eyebrow">2025 · Skikda, Algeria</span><h3>HSE Intern — SONATRACH RAK2</h3><p class="muted">Master's research: HAZOP risk analysis of the F103 reboiler furnace.</p><ul class="clean"><li>Applied HAZOP methodology to identify process deviations.</li><li>Reviewed potential causes, consequences and existing safeguards.</li><li>Contributed to risk-analysis documentation and recommendations.</li></ul></article>
-<article class="card"><span class="eyebrow">2023 · Skikda, Algeria</span><h3>HSE Intern — SONATRACH Petroleum Storage Terminal</h3><p class="muted">Exposure to petroleum storage operations and site safety practices.</p><ul class="clean"><li>Observed site safety rules, access control and hazard prevention.</li><li>Learned about spill and ignition-source prevention.</li><li>Reviewed PPE, emergency equipment and evacuation practices.</li></ul></article>
-</div></section>
-<section id="projects"><div class="section-head"><h2>Academic projects</h2><p>Risk analysis and prevention</p></div><div class="grid"><article class="card"><h3>HAZOP — F103 Reboiler Furnace</h3><p class="muted">RAK2 Unit, SONATRACH, Skikda</p><p>Process hazard study covering parameters, deviations, causes, consequences, safeguards and recommendations.</p></article><article class="card"><h3>Occupational Risk Assessment</h3><p class="muted">Cement plant</p><p>Academic assessment of workplace hazards and risk evaluation in a cement-production environment.</p></article></div></section>
-<section id="skills"><div class="section-head"><h2>Core competencies</h2><p>Knowledge and practical exposure</p></div><div class="skillgrid">
-<div class="card"><h3>Risk Assessment</h3><p class="muted">Hazard identification · Risk matrix · Risk prioritization · Control measures</p></div>
-<div class="card"><h3>Process Safety</h3><p class="muted">HAZOP · Process deviations · Causes and consequences · Safeguard review</p></div>
-<div class="card"><h3>Industrial Safety</h3><p class="muted">PPE · Safe work practices · PTW awareness · JSA · LOTO awareness</p></div>
-<div class="card"><h3>Fire & Emergency</h3><p class="muted">Fire prevention · Extinguishers · Emergency exits · Evacuation awareness</p></div>
-<div class="card"><h3>Environment</h3><p class="muted">Spill prevention · Waste segregation · Pollution prevention awareness</p></div>
-<div class="card"><h3>Digital Skills</h3><p class="muted">Microsoft Word · PowerPoint · HSE documentation</p></div></div></section>
-<section id="education"><div class="section-head"><h2>Education & languages</h2><p>Academic background</p></div><div class="grid">
-<div class="card"><span class="eyebrow">2023–2025</span><h3>Master's Degree — Industrial Hygiene and Safety</h3><p class="muted">University of 20 August 1955, Skikda</p><p>Thesis: HAZOP risk analysis on Reboiler Furnace F103 — RAK2 Unit, SONATRACH.</p></div>
-<div class="card"><span class="eyebrow">2020–2023</span><h3>Licence — Industrial Hygiene and Safety</h3><p class="muted">University of 20 August 1955, Skikda</p><p>Final project: Risk assessment in a cement plant.</p></div>
-<div class="card"><h3>Languages</h3><p>Arabic — Native</p><p>French — Intermediate</p><p>English — Intermediate</p></div>
-<div class="card"><h3>Target positions</h3><p class="muted">HSE Officer · HSE Assistant · Industrial Safety Officer · HSE Technician · OHS Assistant · Process Safety Assistant</p></div></div></section>
-<section id="contact"><div class="section-head"><h2>Let's connect</h2><p>Professional opportunities</p></div><div class="terminal"><p><strong>imad@portfolio:~$</strong> contact --details</p><p>Location: Tamalous, Skikda, Algeria</p><p>Phone / WhatsApp: <a href="tel:+213655061137">+213 655 061 137</a></p><p>Email: <a href="mailto:imadbalaska21@gmail.com">imadbalaska21@gmail.com</a></p><p>LinkedIn: <a href="https://www.linkedin.com/in/imeddine-balaska-216ab433a/" target="_blank" rel="noreferrer">View LinkedIn profile</a></p></div></section>
-</main><footer><div class="wrap">© 2026 Imad Eddine Balaska · HSE & Industrial Safety Portfolio</div></footer>
-</body></html>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">Introduction</div>
+    <h2>About Me</h2>
+  </div>
+  <div class="card">
+    <p>
+      I am an HSE and Industrial Safety graduate holding a Master's degree in
+      Industrial Hygiene and Safety. My academic background has provided me
+      with knowledge of occupational health, industrial hazards, risk analysis,
+      accident prevention and safety management.
+    </p>
+    <p>
+      Through two field internships at Sonatrach in Skikda, I gained practical
+      exposure to industrial environments, petroleum storage operations,
+      process safety practices and HSE procedures. My final-year project
+      focused on applying the HAZOP methodology to the F103 thermal treatment
+      unit at the RA2K complex.
+    </p>
+    <p>
+      I am motivated to join an industrial company where I can apply my
+      academic knowledge, strengthen my technical abilities and contribute
+      to the protection of workers, installations and the environment.
+    </p>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <div class="eyebrow">Academic Background</div>
+    <h2>Education and Qualifications</h2>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>2023 – 2025</h3>
+      <h3>Master 2 – Industrial Hygiene and Safety</h3>
+      <p>University of 20 August 1955, Skikda, Algeria</p>
+      <p>
+        Advanced academic training in industrial risk assessment,
+        occupational health and safety, hazard prevention, process safety
+        and industrial safety management.
+      </p>
+    </article>
+    <article class="card">
+      <h3>2020 – 2023</h3>
+      <h3>Licence – Industrial Hygiene and Safety</h3>
+      <p>University of 20 August 1955, Skikda, Algeria</p>
+      <p>
+        University studies covering industrial hazards, workplace safety,
+        occupational health, risk prevention and environmental protection.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <div class="eyebrow">Field Experience</div>
+    <h2>Professional Training and Internships</h2>
+  </div>
+
+  <article class="card">
+    <h3>May 2025 – Sonatrach, RA2K Complex</h3>
+    <p><strong>HSE Internship – F103 Thermal Treatment Unit</strong> | Skikda, Algeria</p>
+    <p>
+      Final-year practical internship focused on the analysis of risks
+      associated with the F103 thermal treatment unit, using the HAZOP
+      methodology.
+    </p>
+    <ul class="details">
+      <li>Studied the industrial process and the general operating context of the F103 unit as part of the final-year project.</li>
+      <li>Applied the HAZOP methodology to identify potential process deviations and examine their possible causes and consequences.</li>
+      <li>Participated in the analysis of industrial and process safety risks associated with the studied installation.</li>
+      <li>Reviewed safety measures and prevention approaches related to the identified risks.</li>
+      <li>Developed an understanding of the role of safeguards and preventive measures in reducing industrial risks.</li>
+      <li>Worked with the HSE team and gained exposure to the review and updating of prevention plans.</li>
+      <li>Observed industrial safety practices and the importance of following site procedures and instructions.</li>
+      <li>Prepared academic work connecting risk analysis results with practical prevention recommendations.</li>
+    </ul>
+    <p><strong>Key areas:</strong> HAZOP, process safety, risk identification, risk assessment, prevention plans and industrial safety.</p>
+  </article>
+
+  <article class="card" style="margin-top:18px">
+    <h3>July 2023 – Sonatrach Petroleum Storage Operations</h3>
+    <p><strong>HSE Observation Internship</strong> | Skikda, Algeria</p>
+    <p>
+      Practical exposure to safety conditions and HSE procedures in petroleum
+      storage areas and an industrial hydrocarbon environment.
+    </p>
+    <ul class="details">
+      <li>Observed general safety conditions and the application of HSE procedures in petroleum storage areas.</li>
+      <li>Developed familiarity with site safety rules, access control requirements and operating instructions related to hydrocarbon activities.</li>
+      <li>Identified common workplace hazards, including slips, trips, obstructed passageways, poor housekeeping and vehicle movement.</li>
+      <li>Learned about ignition source control, safe distances and the importance of preventing fire hazards in petroleum storage environments.</li>
+      <li>Observed warning signs, safety barriers, emergency exits and access to firefighting equipment.</li>
+      <li>Became familiar with the general purpose and locations of fire extinguishers, fire hoses and hydrants.</li>
+      <li>Developed awareness of spill prevention practices and the importance of reporting leaks and abnormal conditions.</li>
+      <li>Observed the importance of personal protective equipment and compliance with workplace safety instructions.</li>
+      <li>Learned about emergency preparedness, alarm procedures, evacuation arrangements and assembly points.</li>
+      <li>Connected observed hazards with the preventive measures used to protect workers, installations and the environment.</li>
+    </ul>
+    <p><strong>Key areas:</strong> Petroleum storage safety, HSE procedures, PPE, fire prevention, emergency awareness and hazard identification.</p>
+  </article>
+
+  <article class="card" style="margin-top:18px">
+    <h3>Customer Service and Sales Experience</h3>
+    <p><strong>Building Materials Store</strong></p>
+    <ul class="details">
+      <li>Welcomed customers and assisted them in identifying suitable products according to their needs.</li>
+      <li>Participated in sales activities and daily customer service.</li>
+      <li>Helped organize products and maintain an orderly sales and storage area.</li>
+      <li>Developed communication, teamwork, organization and responsibility skills.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <div class="eyebrow">Academic Work</div>
+    <h2>Academic Projects</h2>
+  </div>
+  <article class="card">
+    <h3>Risk Analysis of the F103 Thermal Treatment Unit</h3>
+    <p><strong>Master's Final-Year Project – Sonatrach RA2K, Skikda</strong></p>
+    <p>
+      The project focused on studying risks associated with the F103 unit
+      through the HAZOP methodology, with the aim of identifying process
+      deviations, examining their causes and consequences, and considering
+      appropriate preventive and protective measures.
+    </p>
+    <ul class="details">
+      <li>Presentation of the industrial complex and the F103 installation.</li>
+      <li>Review of the principles and objectives of the HAZOP methodology.</li>
+      <li>Analysis of process deviations, their possible causes and consequences.</li>
+      <li>Study of existing safeguards and prevention measures.</li>
+      <li>Development of recommendations related to improving installation safety.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div class="eyebrow">Professional Profile</div>
+    <h2>Technical Knowledge and Skills</h2>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>HSE and Risk Assessment</h3>
+      <span class="tag">HAZOP</span>
+      <span class="tag">HIRA</span>
+      <span class="tag">Risk Matrix</span>
+      <span class="tag">JSA</span>
+      <span class="tag">Prevention Plans</span>
+      <span class="tag">Hierarchy of Controls</span>
+      <span class="tag">Industrial Risk Identification</span>
+    </article>
+    <article class="card">
+      <h3>Industrial Safety</h3>
+      <span class="tag">Process Safety</span>
+      <span class="tag">PPE Awareness</span>
+      <span class="tag">Permit to Work Awareness</span>
+      <span class="tag">LOTO Awareness</span>
+      <span class="tag">Hot Work Safety</span>
+      <span class="tag">Confined Space Awareness</span>
+      <span class="tag">Work at Height Awareness</span>
+    </article>
+    <article class="card">
+      <h3>Fire and Emergency Safety</h3>
+      <span class="tag">Fire Prevention</span>
+      <span class="tag">Fire Extinguishers</span>
+      <span class="tag">Emergency Exits</span>
+      <span class="tag">Evacuation Awareness</span>
+      <span class="tag">Spill Prevention</span>
+    </article>
+    <article class="card">
+      <h3>Environmental Awareness</h3>
+      <span class="tag">Waste Management</span>
+      <span class="tag">Pollution Prevention</span>
+      <span class="tag">Environmental Protection</span>
+      <span class="tag">Industrial Housekeeping</span>
+    </article>
+    <article class="card">
+      <h3>Management Systems</h3>
+      <span class="tag">ISO 45001 Awareness</span>
+      <span class="tag">ISO 14001 Awareness</span>
+      <span class="tag">ISO 9001 Awareness</span>
+      <span class="tag">HSE Documentation</span>
+    </article>
+    <article class="card">
+      <h3>Digital Skills</h3>
+      <span class="tag">Microsoft Word</span>
+      <span class="tag">Microsoft PowerPoint</span>
+      <span class="tag">Microsoft Excel</span>
+      <span class="tag">Report Writing</span>
+      <span class="tag">Documentation</span>
+    </article>
+  </div>
+</section>
+
+<section id="strengths">
+  <div class="section-head">
+    <div class="eyebrow">Personal Qualities</div>
+    <h2>Professional Strengths</h2>
+  </div>
+  <div class="card">
+    <span class="tag">Teamwork</span>
+    <span class="tag">Communication</span>
+    <span class="tag">Adaptability</span>
+    <span class="tag">Organization</span>
+    <span class="tag">Responsibility</span>
+    <span class="tag">Willingness to Learn</span>
+    <span class="tag">Attention to Safety</span>
+    <span class="tag">Problem Solving</span>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="section-head">
+    <div class="eyebrow">Communication</div>
+    <h2>Languages</h2>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>Arabic</h3>
+      <p>Native</p>
+    </article>
+    <article class="card">
+      <h3>French</h3>
+      <p>Intermediate</p>
+    </article>
+    <article class="card">
+      <h3>English</h3>
+      <p>Intermediate</p>
+    </article>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <div class="eyebrow">Get in Touch</div>
+    <h2>Contact</h2>
+  </div>
+  <div class="card">
+    <p><strong>Location:</strong> Tamalous, Skikda, Algeria</p>
+    <p><strong>Phone:</strong> <a href="tel:+213655061137">+213 655 061 137</a></p>
+    <p><strong>Email:</strong> <a href="mailto:imadbalaska21@gmail.com">imadbalaska21@gmail.com</a></p>
+    <p>
+      I am interested in professional opportunities in HSE, industrial
+      safety, occupational health and risk prevention.
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Imad Eddine Balaska | HSE and Industrial Safety Portfolio
+  </div>
+</footer>
+</body>
+</html>
